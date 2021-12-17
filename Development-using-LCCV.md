@@ -1,5 +1,3 @@
-# Development using LCCV
-
 LCCV is a simple C++ wrapper which allows to grab photos or videos from a camera handled by the `libcamera` library.
 
 The grabbed frames are in OpenCV `Mat` format for easy post-processing.
@@ -22,4 +20,12 @@ The `takephoto` example demonstrates how to do this.
 
 ## Grabbing a video
 
-***Under development***
+Declaring and configuring cameras is similar to grabbing a photo.
+
+To start the camera in video mode, call the `PiCamera::startVideo()` function.
+
+Then, you can capture frames using `PiCamera::getVideoFrame(cv::Mat &frame, unsigned int timeout)` function, where `timeout` is the time in milliseconds how long will it wait for the next frame.
+
+Finally stop the camera using the `PiCamera::stopVideo()` function.
+
+The `takevideo` example demonstrates how to do this.
