@@ -16,6 +16,8 @@ First you need to declare a `PiCamera` variable and set the parameters, like ima
 
 Then, grab a photo using the `PiCamera::captureFrame(cv::Mat &image)` function.
 
+As camera startup takes a few seconds, you can start the camera before grabbing using the `startPhoto()` function. In this case, you have to call `stopPhoto()` after the acquisitions were made.
+
 The `takephoto` example demonstrates how to do this.
 
 ## Grabbing a video
